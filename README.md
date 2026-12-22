@@ -1,0 +1,90 @@
+# Two-Domain Cores, Operators, and the Maximum-Quality Proof of abc: A Window-Closing Criterion Isomorphic to the open Paper
+
+**Author:** sagaistrue · **Writing and checking assistant:** Doubao (AI) · **Version:** V8 · **Date:** 2026-12-21
+
+> This repository carries the Lean 4 formal ledger and the V8 manuscript for the abc paper. The manuscript record lives in the preprint server and the Zenodo deposits listed below; this repo is the public code and verification entry point.
+
+## Overview
+
+The paper takes the Reyssat record vertex
+
+$$(a,b,c)=(2,\ 3^{10}\cdot 109,\ 23^{5})=(2,\ 6436341,\ 6436343)$$
+
+as an origin rather than a numerical accident, and reads
+
+$$q_0=\frac{\ln c}{\ln\operatorname{rad}(abc)}=\frac{\ln 6436343}{\ln 15042}=1.6299116841270482$$
+
+as a structural quantity. In the two-domain core $\{2,3\}$, the prime 2 occupies the only even slot and supplies the arena instead of competing; 3 is the folding slot of the odd domain; every other prime is an operator that pays the rad tax factor by factor. Operator admission is the identity $dq/d\ln r=-q/\ln\operatorname{rad}<0$, so a first-power entrance is pure tax.
+
+On the 3-adic side, 23 is the ten-digit truncation of the fifth root of 2 in $\mathbb Z_3$, whence $v_3(23^5-2)=10$ and $\operatorname{ord}_{3^m}(23)=2\cdot3^{m-1}$; therefore $v_3\ge 10$ iff $k\equiv 5\pmod{39366}$. Depth locking keeps the core support fixed at $q_0\ln(3^9)=16.118$ independently of $k$, so every point with $k>5$ on the 3-orbit is already killed inside the core.
+
+Written as a tax ledger, the criterion $\Theta=\ln c-q_0\ln\operatorname{rad}\ge 0$ collapses to $\rho(b)<46\,c^{\delta}$ with $\delta=1-1/q_0=0.3864698255$; equality holds at $k=5$ with ratio $1.0000003$, because $\delta$ is solved back from that very point. The capacity–demand intersection gives $C=18.246$, $D(k)=0.62991\ln c+6.241$, hence $\ln c_\times=19.058$ and $k_\times=6.08$: $k=5$ lies inside capacity and every $k\ge 7$ exceeds it.
+
+The conclusion is recorded in two separate layers, not merged into one sentence: the vertex layer, $\sup q=q_0$ over the global domain, is equivalent to $\rho(23^k-2)<46\cdot23^{k\delta}$ for all $k>5$ with equality at $k=5$; abc itself (for every $\epsilon>0$ at most finitely many exceptions, equivalently $\limsup q\le 1$ when the numbering is global) is implied by the vertex layer. The constant form $c\le C\cdot\operatorname{rad}$ is strictly stronger than abc and has been refuted by the family $(1,2^{4374}-1,2^{4374})$, so it lies between neither layer.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `lean/` | Lean 4 source: main ledger `AbcCore.lean`, tax-lemma layer `AbcTax.lean`, trust-base check `Verify.lean`, toolchain and reproduce notes |
+| `manuscript/` | V8 manuscript: English source `.md`, Chinese source `.md`, English and Chinese PDF |
+| `disclosure/` | Bilingual AI-use disclosure (V8, 6 pages) |
+
+## Lean formal ledger
+
+**Toolchain:** `leanprover/lean4:v4.38.0-rc2`; mathlib pinned at commit `5318d0d18f53ecc81b2eb95f2ee316198d1e29e5` (see `lean/lakefile.toml`).
+
+| File | Depends on | Scale | Status |
+|---|---|---|---|
+| `AbcCore.lean` | `import Lean` only, no Mathlib | 92 theorem / 34 def / 11 example / 14 `#eval` | 0 sorry, 0 bare axiom |
+| `AbcTax.lean` | Mathlib (`Nat.Prime.Basic`, `Nat.Factorization.Basic`, `List.Nodup`, `BigOperators.Group.Finset.Basic`) + `AbcCore` | 25 theorem / 2 def (`rhoSet`, `depthOf`) | 0 sorry, 0 bare axiom |
+| `Verify.lean` | trust-base check | four `does not depend on any axioms` witnesses; the six universal theorems rest on the Lean trust base `[propext, Classical.choice, Quot.sound]`; five `native_decide` witnesses recorded separately | — |
+
+Headline machine-checked facts:
+
+- `rad(2)·rad(6436341)·rad(6436343)=15042` (pairwise coprime); `3^10·109=6436341`, `23^5=6436343`.
+- Quality bracket: `1.629911 < q0 < 1.629912`; `q0 < 7/4 ⟺ c^4 < rad^7`.
+- 3-adic: `v3(23^5−2)=10`; `ord_{3^m}(23)=2·3^{m−1}`, m=1..6 → 2, 6, 18, 54, 162, 486; `v3≥10` at `k=5, 5+39366, 5+2·39366`; `v3=0` at `k=6`.
+- Tax-lemma layer: `radSet_mul` (rad multiplicativity, coprime), `rhoSet_mul` (ρ multiplicativity, coprime), `depthOf_mul` (folding depth additivity, no coprimality needed).
+
+### Build
+
+```bash
+lake exe cache get   # optional, prebuilt oleans matching the pinned toolchain/commit
+lake build
+```
+
+To verify only the main ledger without fetching Mathlib, replace `lakefile.toml` with `lakefile.core-only.toml`, then `lake build AbcCore`. See `lean/REPRODUCE.md` for the trust-base audit and environment notes.
+
+## Scope and ledger boundary
+
+- The ledger registers only the mechanically checkable layer. The equality of the two sups is carried by chain uniqueness in the manuscript; the four grades are decision criteria, not mathematical propositions, and are not written as theorems in Lean.
+- Excluded and counterexample families do not enter the comparison of this family. The vertex column stands on its own and does not compare height with other families.
+- Real logarithms are avoided: every comparison of $q_0=\ln c/\ln\operatorname{rad}$ is replaced by an integer-power comparison ($q_0<u/v \iff c^v<\operatorname{rad}^u$).
+
+## Deposits and links
+
+- Preprints.org submission: **Preprints-252104** (under editorial screening), manuscript V8.
+- Related Zenodo records:
+  - Strong even partitions: [10.5281/zenodo.25152337](https://doi.org/10.5281/zenodo.25152337)
+  - Dynamical mathematics baseline: [10.5281/zenodo.23112581](https://doi.org/10.5281/zenodo.23112581)
+  - Mother-prime paper: [10.5281/zenodo.25056470](https://doi.org/10.5281/zenodo.25056470)
+  - Collatz paper: [10.5281/zenodo.25105871](https://doi.org/10.5281/zenodo.25105871)
+  - Mersenne paper: [10.5281/zenodo.23324431](https://doi.org/10.5281/zenodo.23324431)
+  - Open paper: [10.5281/zenodo.24055857](https://doi.org/10.5281/zenodo.24055857)
+
+## AI use
+
+Doubao (AI) was used as a writing and checking assistant: draft wording and bilingual translation, recomputing numerical statements against the formulas, transcribing to Lean 4 and auditing for `sorry`, and adversarial checks on the argument chain with recorded withdrawals and errata. All definitions, theorems, criteria, verdicts, and final judgments are the author's; the AI did not originate any definition, theorem, criterion, or conclusion, did not generate references, and did not decide the submission. The AI is not an author and bears no responsibility for the mathematical content. The six-page bilingual disclosure is attached in `disclosure/`.
+
+---
+
+## 中文说明
+
+本仓库为 abc 论文 V8 的 Lean 4 形式化账本与稿件公开入口。论文记录见下方预印本与 Zenodo 归档，仓库负责代码与可核验证明的展示。
+
+**账本**：`AbcCore.lean` 仅依赖 `Lean`，92 theorem / 34 def / 11 example / 14 `#eval`，0 sorry、0 裸公理；`AbcTax.lean` 依赖 Mathlib 与主账本，25 theorem / 2 def，0 sorry、0 裸公理；`Verify.lean` 做信任基核验。工具链 `leanprover/lean4:v4.38.0-rc2`，mathlib 钉在提交 `5318d0d…`。
+
+**范围边界**：账本只登记可机械核验的一层；两 sup 相等由正文链唯一性承担；四档是判定标准、不是数学命题，不写成 Lean 定理；出局族、反例族不进本族对照。
+
+**AI 使用**：Doubao 仅作写作与核查助手；全部定义、定理、判据、落档与最终判断归作者；AI 不署名、不担责；双语披露见 `disclosure/`。

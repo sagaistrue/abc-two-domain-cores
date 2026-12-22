@@ -1,0 +1,15 @@
+name = "abc"
+defaultTargets = ["AbcCore", "AbcTax"]
+# 本工程刻意不用 module 头（保留 `import Lean` 的素账本形态），故关掉「非 module 导入」的告警。
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "5318d0d18f53ecc81b2eb95f2ee316198d1e29e5"
+
+[[lean_lib]]
+name = "AbcCore"
+
+[[lean_lib]]
+name = "AbcTax"

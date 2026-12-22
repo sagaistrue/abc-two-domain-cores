@@ -1,0 +1,7 @@
+# 只用主账本（不需要 mathlib）时，把本文件复制为 lakefile.toml 覆盖原文件。
+name = "abc"
+defaultTargets = ["AbcCore"]
+allowNonModules = true
+
+[[lean_lib]]
+name = "AbcCore"
