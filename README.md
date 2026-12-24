@@ -28,7 +28,7 @@ The conclusion is registered in three layers, not merged into one sentence. **Pr
 |---|---|
 | `lean/` | Lean 4 source: main ledger `AbcCore.lean`, tax-lemma layer `AbcTax.lean`, trust-base check `Verify.lean`, toolchain and reproduce notes |
 | `manuscript/` | V9 manuscript: English source `.md`, Chinese source `.md`, English and Chinese PDF |
-| `disclosure/` | Bilingual AI-use disclosure, 6 pages: `AI-use-disclosure_V9.pdf` / `.md` is current (version, title and ledger count 92 → 100 updated; every clause on scope, division of labour and responsibility carried over unchanged from V8); `AI-use-disclosure_V8.pdf` is kept for the record |
+| `disclosure/` | Bilingual AI-use disclosure, 6 pages: `AI-use-disclosure_V9.pdf` / `.md` is current (version, title and ledger count 92 → 100 updated at the V9 submission; the ledger reports 109 theorems after the section-18 addition of 2026-12-24; every clause on scope, division of labour and responsibility carried over unchanged from V8); `AI-use-disclosure_V8.pdf` is kept for the record |
 
 ## Lean formal ledger
 
@@ -36,7 +36,7 @@ The conclusion is registered in three layers, not merged into one sentence. **Pr
 
 | File | Depends on | Scale | Status |
 |---|---|---|---|
-| `AbcCore.lean` | `import Lean` only, no Mathlib | 100 theorem / 34 def / 11 example / 14 `#eval` | 0 sorry, 0 bare axiom |
+| `AbcCore.lean` | `import Lean` only, no Mathlib | 109 theorem / 37 def / 11 example / 14 `#eval` | 0 sorry, 0 bare axiom |
 | `AbcTax.lean` | Mathlib (`Nat.Prime.Basic`, `Nat.Factorization.Basic`, `List.Nodup`, `BigOperators.Group.Finset.Basic`) + `AbcCore` | 25 theorem / 2 def (`rhoSet`, `depthOf`) | 0 sorry, 0 bare axiom |
 | `Verify.lean` | trust-base check | four `does not depend on any axioms` witnesses; the six universal theorems rest on the Lean trust base `[propext, Classical.choice, Quot.sound]`; five `native_decide` witnesses recorded separately | — |
 
@@ -46,6 +46,7 @@ Headline machine-checked facts:
 - Quality bracket: `1.629911 < q0 < 1.629912`; `q0 < 7/4 ⟺ c^4 < rad^7`.
 - 3-adic: `v3(23^5−2)=10`; `ord_{3^m}(23)=2·3^{m−1}`, m=1..6 → 2, 6, 18, 54, 162, 486; `v3≥10` at `k=5, 5+39366, 5+2·39366`; `v3=0` at `k=6`.
 - Tax-lemma layer: `radSet_mul` (rad multiplicativity, coprime), `rhoSet_mul` (ρ multiplicativity, coprime), `depthOf_mul` (folding depth additivity, no coprimality needed).
+- Golden-chain position (section 18, added 2026-12-24): `13/8 < q0 < 5/3` and `q0 > 34/21`; group #2 sits in the high segment `(13/8, 5/3)`, groups #3 and #4 fall below `13/8`; `rad(1·2400·2401)=210`, `ρ(2400)=80`; `ω(#1,#2,#3,#4)=4,6,8,4`. All comparisons run through the integer criterion `qLtFrac` (no reals). ω is counted on `rad` by trial stripping (`stripP`/`omegaFuel`) because `primesOf` enumerates `List.range (n+1)` and is unusable at the 10^29 scale. The chain converging to Φ, `sup q = q0` and the exclusion of mixed powers stay registered as open leg R.
 
 ### Build
 
@@ -84,7 +85,7 @@ Doubao (AI) was used as a writing and checking assistant: draft wording and bili
 
 本仓库为 abc 论文 V9 的 Lean 4 形式化账本与稿件公开入口。V9 按审稿意见改口径：证明的是判据、不是 abc 本体，全域最优性登记为开放腿。论文记录见下方预印本与 Zenodo 归档，仓库负责代码与可核验证明的展示。
 
-**账本**：`AbcCore.lean` 仅依赖 `Lean`，100 theorem / 34 def / 11 example / 14 `#eval`，0 sorry、0 裸公理；`AbcTax.lean` 依赖 Mathlib 与主账本，25 theorem / 2 def，0 sorry、0 裸公理；`Verify.lean` 做信任基核验。工具链 `leanprover/lean4:v4.38.0-rc2`，mathlib 钉在提交 `5318d0d…`。
+**账本**：`AbcCore.lean` 仅依赖 `Lean`，109 theorem / 37 def / 11 example / 14 `#eval`，0 sorry、0 裸公理；`AbcTax.lean` 依赖 Mathlib 与主账本，25 theorem / 2 def，0 sorry、0 裸公理；`Verify.lean` 做信任基核验。工具链 `leanprover/lean4:v4.38.0-rc2`，mathlib 钉在提交 `5318d0d…`。
 
 **范围边界**：账本只登记可机械核验的一层；两 sup 相等在正文登记为 conjecture（开放腿 R）；`survivor_iff_admit` 是定义直读（`Iff.rfl`），故“候选席 = 本族”是范围声明、不是排除定理；四档与判据组 H 是判定标准、不是数学命题，不写成 Lean 定理。
 
