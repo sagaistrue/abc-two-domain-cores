@@ -65,7 +65,7 @@ To verify only the main ledger without fetching Mathlib, replace `lakefile.toml`
 ## Deposits and links
 
 - Preprints.org submission: **Preprints-252104**, manuscript V8.
-- Hexagon submission **hexagon:2612.06241v1**: V8 reviewed (changes requested, no specific step named); V9 revision completed 2026-12-24, resubmission filed from this version.
+- Hexagon submission **hexagon:2612.06241v1**: V8 reviewed (changes requested, no specific step named). The V9 revision was resubmitted under the same identifier on Dec 24 2026, 09:39 UTC; source-package SHA-256 `a53bbebdfd1ce63eced259e704ca577ec286211ac0c3cd1c749031647281a338`; the submitted PDF compiled successfully and the package is now awaiting moderator review.
 - Related Zenodo records:
   - Strong even partitions: [10.5281/zenodo.25152337](https://doi.org/10.5281/zenodo.25152337)
   - Dynamical mathematics baseline: [10.5281/zenodo.23112581](https://doi.org/10.5281/zenodo.23112581)
