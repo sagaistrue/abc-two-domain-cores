@@ -1,10 +1,12 @@
-# Two\-Domain Cores, Operators, and the Maximum\-Quality Proof of abc: A Window\-Closing Criterion Isomorphic to the open Paper
+# Two\-Domain Cores, Operators, and the Maximum\-Quality Criterion for abc: A Window\-Closing Criterion Isomorphic to the open Paper
 
-Author: sagaistrue   Assistant: Doubao   Version: V8   Date: 2026\-12\-21
+Author: sagaistrue   Assistant: Doubao   Version: V9   Date: 2026\-12\-24
+
+**V9 upgrade note\.** This version revises the claim under review; no numerical conclusion is touched, and what changes is which sentence is proved, which is a criterion, and which is a registration\. First, the claim is narrowed: the title drops "proof" for "criterion", and neither the abstract nor the conclusion asserts abc itself or its global optimality as proved\. Second, a section "The Assertion Section" is added: the criterion is written as a skeleton\-free identity $\rho(b)\ge\mathrm{rad}(a)\mathrm{rad}(c)\,b\,c^{-1/q_{0}}$ \(Assertion A, provable, a two\-line algebraic rewrite\); the ledger readings of the three record points are registered side by side \(Assertion B, machine\-checkable, ratios $1.0000$ / $0.9742$ / $0.9160$\); the uniqueness inside this family's skeleton is written as Assertion C with its scope stated; the classification criteria are separated out as Criterion Group H, each marked "a personal\-experience classification criterion, not a theorem"; and the global exclusion over mixed\-power skeletons, together with the pointwise per\-$k$ inequality on the single chain, is registered as open leg R\. Third, every phrase "the only surviving family over the whole domain" and "the global maximum quality is proved" is withdrawn in favour of a domain declaration plus an open\-leg registration; Criterion Group H and registration R must not be cited as proved conclusions in the abstract, the conclusion or figure captions\. Fourth, the formal ledger is synchronised: the basis of `survivor_iff_admit` is `Iff.rfl`, so "candidate seat = this family" is a definitional registration, not an exclusion theorem; four integer inequalities are newly machine\-checked \($q_{0}\gt44/27\gt q(\#2)$, $q_{0}\gt13/8\gt q(\#3)$\), giving the second and third quality groups their first substantive Lean record\. Fifth, one internal inconsistency is corrected: the earlier "Closed" bullet claimed $\Theta(k)\le0$ for all $k\ge5$ "needs no hypothesis about the factorization of $b$", contradicting the same section's "$j\ge1$ drops out $\iff$ $\rho$ does not pile up by $e^{47703}$ per turn"; this version follows the latter and turns the former into a conditional\. Numerical conclusions, the four grades and the vertex column are all untouched\.
 
 **V7 upgrade note\.** This version changes only the formal ledger and three points of wording: the numerical conclusions, the four grades and landing point \(c\) are all untouched\. First, the support for “this family represents the whole domain” is stated precisely — the filtered domain is written as predicates \(Survivor / chainAdmit\), with three axiom\-free theorems and one machine\-checked theorem; and it is stated that these give the mechanical correspondence “candidate seat = this family”, not a proof that the sups are equal, which is still carried by chain uniqueness\. The earlier sentence “no proof term on the Lean side” is now split in two instead of left vague\. Second, the phrasing that lets $q\lt1$ or “$\mathrm{rad}$ rises so $q$ falls” serve as a ground for exclusion is withdrawn: exclusion is a qualification verdict, not a numerical comparison, and the only numerical threshold is $q_{0}=1.6299116841$, not 1\. Third, the tax\-lemma layer \(multiplicativity of $\mathrm{rad}$ and $\rho$, the additive law of folding depth\) now carries its ledger source, theorem counts and trust\-base grading; its grade is unchanged\. One section is added: “Formal Ledger: the Tax\-Lemma Layer and the Filtered Domain”\.
 
-**V8 upgrade note\.** This edition closes on the same wording as the condensed version: the domain is the whole domain from start to finish, the structural laws exclude class by class, one landing point, and the landing point is true; grade registration goes into the formal ledger, not after the conclusion, abstract or criterion main line; excluded and counterexample families do not enter the comparison of this family\. Numerical conclusions, four grades, landing point \(c\), and the Lean ledger entities \(theorem counts, rad tax ledger, q₀ bracket, tax law\) are all untouched\. The chain is: whole domain → exclusion by structural laws → this family survives alone → this family's vertex is the global highest quality; the vertex column stands on its own and does not compare height with other families\.
+**V8 upgrade note \(version history; V9 has revised the claim under review, and the "proved" wording inside this note no longer applies\)\.** This edition closes on the same wording as the condensed version: the domain is the whole domain from start to finish, the structural laws exclude class by class, one landing point, and the landing point is true; grade registration goes into the formal ledger, not after the conclusion, abstract or criterion main line; excluded and counterexample families do not enter the comparison of this family\. Numerical conclusions, four grades, landing point \(c\), and the Lean ledger entities \(theorem counts, rad tax ledger, q₀ bracket, tax law\) are all untouched\. The chain is: whole domain → exclusion by structural laws → this family survives alone → this family's vertex is the global highest quality; the vertex column stands on its own and does not compare height with other families\.
 
 **V6 upgrade note\.** Terminology only; no conclusion changes\. "Truncation" is an action and "bounded" is a property, and the two had been used as if interchangeable; they are now separated by part of speech\. **Set the upper bound / set the lower bound** name the cutting action and must carry both the parameter and the manner of the cut, by value \($a,b,c\le N$\) or by order \(the first $n$\)\. Countable stays a single grade: its start is supplied by the bound that was set, and whether the pointwise walk actually finishes is shown by a mark rather than by a new row — $S^{*}$ means countable, not walked out within the reported budget $B$; drop the asterisk when it is walked out\. The mark records progress only: adding it lowers no grade, removing it raises none\. The two readings one word had been carrying are kept apart: **attained** \(the bound itself lies in the set\) and **counted out** \(the walk is finished within $B$\)\. The pair $10^{500}$ and $10^{5}$ is the test case: both are attainable and both are countable, and they differ by one asterisk\. The column headed "Set order upper bound \(first $n$\)" replaces the old "Truncation \(first n\)"\. A separate table follows the four\-sentence section\. The four grades, the verdicts on abc and every previous conclusion stand unchanged\.
 
@@ -16,7 +18,7 @@ Author: sagaistrue   Assistant: Doubao   Version: V8   Date: 2026\-12\-21
 
 **Abstract**
 
-This paper takes the record vertex of the abc conjecture, \(a, b, c\) = \(2, 3^10 · 109, 23^5\), as an origin rather than a numerical accident, and reads q0 = ln c / ln rad = 1\.6299116841270482 as a structural quantity\. In the two\-domain core \{2, 3\}, the prime 2 occupies the only even slot and supplies the arena instead of competing, 3 is the folding slot of the odd domain, and every other prime is an operator that pays the rad tax factor by factor; operator admission is the identity dq/d ln r = \-q / ln rad \< 0, so a first\-power entrance is pure tax\. On the 3\-adic side, 23 is the ten\-digit truncation of the fifth root of 2 in Z\_3, whence v\_3\(23^5 \- 2\) = 10 and ord\_\{3^m\}\(23\) = 2 · 3^\(m\-1\); therefore v\_3 \>= 10 if and only if k = 5 mod 39366\. Depth locking keeps the core support fixed at q0 ln\(3^9\) = 16\.118 independently of k, so every point with k \> 5 on the 3\-orbit is already killed inside the core\. Written as a tax ledger, the criterion Theta = ln c \- q0 ln rad \>= 0 collapses to rho\(b\) \< 46 c^delta with delta = 1 \- 1/q0 = 0\.3864698255; equality holds at k = 5 with ratio 1\.0000003, because delta is solved back from that very point\. The capacity\-demand intersection gives C = 18\.246 and D\(k\) = 0\.62991 ln c \+ 6\.241, hence ln c\_× = 19\.058 and k\_× = 6\.08: k = 5 lies inside capacity and every k \>= 7 exceeds it\. The conclusion must be recorded in two separate layers, not merged into one sentence: the vertex layer, sup q = q0 over the global domain, is equivalent to rho\(23^k \- 2\) \< 46 · 23^\(k delta\) for all k \> 5 with equality at k = 5; abc itself \(for every epsilon \> 0 at most finitely many exceptions, equivalently limsup q \<= 1\) when the numbering is global, is implied by the vertex layer\. The constant form c \<= C rad is strictly stronger than abc and has been refuted by the family \(1, 2^4374 \- 1, 2^4374\), so it lies between neither layer\. The paper is therefore not half a proof: it compresses the strongest sufficient form of abc into one line — the vertex layer implies abc, and that line can be checked k by k\.
+This paper takes the record vertex of the abc conjecture, \(a, b, c\) = \(2, 3^10 · 109, 23^5\), as an origin rather than a numerical accident, and reads q0 = ln c / ln rad = 1\.6299116841270482 as a structural quantity\. In the two\-domain core \{2, 3\}, the prime 2 occupies the only even slot and supplies the arena instead of competing, 3 is the folding slot of the odd domain, and every other prime is an operator that pays the rad tax factor by factor; operator admission is the identity dq/d ln r = \-q / ln rad \< 0, so a first\-power entrance is pure tax\. On the 3\-adic side, 23 is the ten\-digit truncation of the fifth root of 2 in Z\_3, whence v\_3\(23^5 \- 2\) = 10 and ord\_\{3^m\}\(23\) = 2 · 3^\(m\-1\); therefore v\_3 \>= 10 if and only if k = 5 mod 39366\. Depth locking keeps the core support fixed at q0 ln\(3^9\) = 16\.118 independently of k, so every point with k \> 5 on the 3\-orbit is already killed inside the core\. Written as a tax ledger, the criterion Theta = ln c \- q0 ln rad \>= 0 collapses to rho\(b\) \< 46 c^delta with delta = 1 \- 1/q0 = 0\.3864698255; equality holds at k = 5 with ratio 1\.0000003, because delta is solved back from that very point\. The capacity\-demand intersection gives C = 18\.246 and D\(k\) = 0\.62991 ln c \+ 6\.241, hence ln c\_× = 19\.058 and k\_× = 6\.08: k = 5 lies inside capacity and every k \>= 7 exceeds it\. **The conclusion is registered in three layers, not merged into one sentence:** \(i\) **proved** \(including machine\-checked\) — the vertex values and the six\-digit bracket for q0, the 3\-adic depth locking with period 39366, the skeleton\-free identity of the criterion rho\(b\) \>= rad\(a\) rad\(c\) · b · c^\(\-1/q0\), the fact that inside this family's skeleton the four criteria hold simultaneously at k = 5 alone \(Assertion C, within that skeleton\), and the second and third quality groups falling below q0 \(ratios 0\.9742, 0\.9160\); \(ii\) **classification criteria** \(personal\-experience classification criteria, not theorems\) — authorisation, economy and concentration, used only to sort the record points into grades; \(iii\) **open legs** \(registered as conjectures\) — the pointwise per\-k inequality rho\(23^k \- 2\) \< 46 · 23^\(k delta\) on the single chain, sup q = q0 over the global domain, chain uniqueness, and the global exclusion of mixed\-power skeletons\. The constant form c \<= C rad is strictly stronger than abc and has been refuted by the family \(1, 2^4374 \- 1, 2^4374\), so it lies in none of the three layers\. What this paper produces is therefore: the criterion written as one skeleton\-free line, the ledgers of the three highest\-quality groups laid out side by side, and a clear statement of what kind of thing remains; it does not claim that abc itself or its global optimality is proved\.
 
 # The Position of the Problem
 
@@ -606,7 +608,7 @@ Missing $\rho(b)$: $b$ has no core depth and can only take $v=1$, so $\rho(b)=1$
 
 Missing a short arm: $a$ and $b$ are both large, so arm\-length cost presses the value down\.
 
-The four criteria act on the vertex chain $a=2,\ c=p^{k},\ b=p^{k}-2$: chain uniqueness, the core\-support unit price, the admission sieve, layer autonomy; all other candidates are excluded by the admission screen in a global division and do not enter\. To enter, at least two of the three legs \(the even slot of 2, the folding slot of 3, the collapse of $\rho(b)$\) must be present\. The $\rho(b)$ leg is not supplied only by a core: every other prime has its own $q$\-adic supply ground; the difference is efficiency—cores prop up at low cost and high depth, while operators pay the $\mathrm{rad}$ tax power by power, at low efficiency\. The global conclusion closes through the three stages—admission, vertex point, higher\-order exclusion; **on the Lean side the filtered domain is now written as predicate theorems \(definitional, axiom\-free\), while the equality of the global **$\sup$** is still carried by chain uniqueness: no theorem for it is registered, and no axiom is set\.**
+The four criteria act on the vertex chain $a=2,\ c=p^{k},\ b=p^{k}-2$: chain uniqueness, the core\-support unit price, the admission sieve, layer autonomy; all other candidates are excluded by the admission screen in a global division and do not enter\. To enter, at least two of the three legs \(the even slot of 2, the folding slot of 3, the collapse of $\rho(b)$\) must be present\. The $\rho(b)$ leg is not supplied only by a core: every other prime has its own $q$\-adic supply ground; the difference is efficiency—cores prop up at low cost and high depth, while operators pay the $\mathrm{rad}$ tax power by power, at low efficiency\. The global conclusion closes through the three stages—admission, vertex point, higher\-order exclusion—**under the premise that chain uniqueness holds \(registration R\)**; **on the Lean side the filtered domain is written as predicate theorems \(definitional, axiom\-free\), while the equality of the global **$\sup$** is registered as a conjecture: no theorem for it is registered, and no axiom is set\.**
 
 Finally, two quantities must be kept apart — the most important sentence of this section\. $q=\ln c/\ln\mathrm{rad}$ and $M=c/\mathrm{rad}$ are not two writings of one quantity: one is a ratio of logarithms, the other a ratio of the numbers\. $q$ sees only the order of $c$ and $\mathrm{rad}$; $M$ sees their multiple\.
 
@@ -1366,7 +1368,7 @@ The four gates are passed one by one: **countable** \(enumerable to completion\)
 |Vertex\-chain 3\-adic period lock|—|✓|✓|✓|Structural|Removed|$\forall t,\ 3^{10}\mid 23^{5+39366t}-2$, universal induction|
 |Depth tax law|—|✓|✓|✓|Structural|Removed|$v_{3}(y^{3}-1)=v_{3}(y-1)+1$, pure\-kernel universal law|
 |Box sampling check $N\le200$|✓|—|✓|—|Countable|Starred|Sampling corroboration only, not an exclusion basis; box max 1\.42657|
-|Global $\sup q=q_{0}$|—|—|✓|—|Definable|Unstarred|The four\-stage chain closes in the global frame, fixing the global vertex|
+|Global $\sup q=q_{0}$|—|—|✓|—|Definable|Unstarred|Registered: chain uniqueness is a conjecture, see open leg R|
 |Off\-residue period class|—|—|✓|—|Definable|Unstarred|Does not satisfy the period\-lock depth; excluded structurally\.|
 |Other q\-adic supply|—|—|✓|—|Definable|Unstarred|Single\-point tax base too heavy; excluded by the admission screen, does not enter|
 |General abc triples|—|—|✓|—|Definable|Unstarred|Does not meet the global admission conditions $a=2,\ c=p^{k},\ b=p^{k}-2$, does not enter|
@@ -1379,7 +1381,7 @@ The four gates are passed one by one: **countable** \(enumerable to completion\)
 
 3. **Higher\-order exclusion:** proved universal laws exclude classes that do not enter; the $N\le200$ box is sampling corroboration only, not an exclusion basis\.
 
-4. **Global vertex:** the four\-stage chain closes in the global frame; the equality of $\sup$ is carried by chain uniqueness; the filtered domain is written as predicate theorems \(survivor\_iff\_admit, axiom\-free\), so "excluded means it does not enter" is definitional, not a numerical comparison\.
+4. **Global vertex \(registered item\):** the equality of $\sup$ hangs on chain uniqueness, and chain uniqueness is a structural argument folded into registration R; the filtered domain is written as predicate theorems \(`survivor_iff_admit`, **definitional**\), so "excluded means it does not enter" is a definitional registration, not a numerical comparison and not an exclusion theorem\.
 
 The open paper cited here is "Omega Phase Energy Node" V9 \(2026\-11\-08\): $E(x,y)=x\Phi^{2}-y\pi$, $\delta_{\mathrm{OPEN}}=2.4066\times10^{-4}$, the precision wall $W(x)\lt C\varphi^{4x}$, the twelve\-layer closed loop and the two kinds of pseudo\-solution criterion all follow that paper's own formulation\. The phase quantity of this paper is $\Theta$, which belongs to a different source from $\Phi$ of the open paper, and the two do not share notation\.
 
@@ -1395,7 +1397,7 @@ This paper divides itself into three layers by nature, not by degree of completi
 
 - Depth locking: $\mathrm{ord}_{3^{m}}(23)=2\cdot3^{m-1}$, hence $v_{3}\ge 10\iff k\equiv 5 \pmod{39366}$\.
 
-- The unique window on the single chain: for $p=23$, $k=5$ is the only open window and every $k\ge 6$ is closed\.
+- The single\-chain window \(capacity reading, belonging to Criterion Group H3, a personal\-experience classification criterion\): at $p=23$ the capacity–demand intersection gives $k_{\times}=6.08$, so $k=5$ lies inside the window and every $k\ge7$ exceeds capacity\. What is given here is the position of a classification line, not an upper\-bound proof\.
 
 - The tax\-ledger identity: $T=\ln 46+0.3865\ln c-\ln\rho(b)$, with pseudo\-solution $\iff\rho(b)\lt 46\,c^{0.3865}$\.
 
@@ -1432,7 +1434,7 @@ The critical point lands on $k=5$\. This is no coincidence: $q_{0}$ is itself de
 
 The same core, core support constantly 16\.118, while the bill grows 7873\-fold\. This is the quantitative form of "even with the same core, folding generates a bill" — the core cannot hold 39371 not because $b$ factors well or badly, but because the bill has grown longer\.
 
-Hence every point with $k\gt 5$ on the 3\-orbit is condemned inside the core: $v_{3}\equiv10$ keeps the core support constant, and $\Theta(k)\le0$ holds for all $k\ge5$, with equality only at $k=5$\. This step needs no hypothesis about the factorization of $b$\.
+What follows is a **conditional proposition, not an unconditional verdict**: $v_{3}\equiv10$ keeps the core support constant at $16.118$, so for $k=5+39366j$, $\Theta(k)=\Theta(5)-77751\,j+q_{0}\ln[\rho(b_{k})/\rho(b_{5})]$, and $\Theta(k)\le0$ for all $k\gt5$ **if and only if** $\rho(b_{k})\lt\rho(b_{5})e^{47703j}$ holds for all $j\ge1$\. This is precisely open leg R in single\-chain form: the in\-core verdict holds only at those points where $\rho$ does not pile up by $e^{47703}$ per turn\. The previous version wrote here "this step needs no hypothesis about the factorization of $b$", which contradicts the $j$\-expansion earlier in this section; V9 follows the $j$\-expansion\.
 
 ## The capacity side: structure gives b^0, the demand asks for b^0\.3865
 
@@ -1532,13 +1534,13 @@ Accordingly, the following four items are four writings of one inequality, not f
 
 Why no criterion independent of $\rho$ can exist: $j$ enters $\Theta$ only through the linear bill $-77751j$, and the only offsetting term is the relative growth of $\rho(b)$; without $\rho$ there is nothing to offset against, so $j$ has no independent dimension, and every criterion running along the $q$ line necessarily passes through $\rho$\.
 
-The exact status of this paper must be written plainly: the landing point is not a conditional but a proposition\. The vertex layer asserts $\rho(23^{k}-2)\lt46\cdot23^{k\delta}$ for all $k\gt5$, with no antecedent left to supply; "if $\rho$ does not pile up turn by turn, then $23^{5}-2$ is the quality vertex on that chain" is only its corollary, and that chain carries the global $\sup q$\. **What holds independently: chain uniqueness \(no second better chain\), 3\-adic depth locking with period 39366, the absence of an independent dimension for **$j$**, and the **$\{2,3\}$**\-internality of **$q_{0}$**; these four converge with the tax ledger, qualification sieve, and level autonomy to compress the vertex layer into one inequality\.**
+**Hence the accurate status of this paper must be written plainly: the landing point is a registered proposition, not a proved theorem\.** The vertex layer's assertion $\rho(23^{k}-2)\lt\kappa\,b\,c^{-1/q_{0}}$ for all $k\gt5$, with $\kappa=\mathrm{rad}(a)\mathrm{rad}(c)=46$, is the one this paper registers as a conjecture, i\.e\. open leg R; "if $\rho$ does not pile up turn by turn, then $23^{5}-2$ is the quality vertex on that chain" is only its corollary\. **What holds independently:** 3\-adic depth locking with period $39366$, the absence of an independent dimension for $j$, the $\{2,3\}$\-internality of $q_{0}$, the skeleton\-free identity of the criterion \(Assertion A\), and the second and third quality groups falling below $q_{0}$ \(Assertion B, machine\-checked\)\. **Chain uniqueness is booked separately:** it is a structural argument rather than a theorem, and from V9 on it is folded into registration R instead of being written as "proved"\.
 
 A boundary of wording: "pseudo\-solution" here is in the candidate sense, not the equation sense\. A point with $j\ge1$ satisfies $2+(23^{k}-2)=23^{k}$: the equality holds and coprimality holds, so it is no "fake triple"; "pseudo\-solution" in this paper means strictly a candidate that cannot pass the capacity–demand intersection and become the quality vertex\. Exclusion proceeds through the tax ledger and qualification sieve: the equality is always true and coprimality always holds; what is removed from the candidate pool are only candidates that do not meet the intersection condition\.
 
-The value of the reduction: by chain uniqueness, $\sup_{\text{global}}q=\sup_{k\ge2}q(23^{k}-2)$, this family being the only survivor after structural exclusion over the whole domain on the $\sup$ of $q$; infinitely many families and shapes are compressed into one family and one variable, and the problem is located as the growth rate on a single chain rather than the infinitude of families\.
+The value of the reduction \(premise registered\): when chain uniqueness holds, $\sup_{\text{global}}q=\sup_{k\ge2}q(p^{k}-2)$, and infinitely many families are compressed into one family and one variable\. This family is the domain carved out by the admission predicate `chainAdmit` \($a=2,\ c=p^{k},\ b=p^{k}-2\) — a scope declaration, not an exclusion theorem; whether skeletons outside the predicate, the second and third quality groups included, qualify is answered by the ledger verdict of Assertion B, not by the predicate\.
 
-One formulation must be written here: this paper does not say "abc has been proved", nor "there remain unclosed items"\. "Unclosed" presupposes that the reduction is partial, whereas the reduction has been proved a one\-way implication from the vertex layer to abc; on this chain there is no countable residue, only one landing point\. The correct statement is: the structural side is entirely closed, one point remains, and if that point holds abc holds\. The dimension "level autonomy", once seemingly independent, is thereby eliminated entirely — by deriving directly from $\Theta$, without borrowing from the open paper\.
+One formulation must be written here: this paper does not say "abc has been proved"\. What the reduction proves is the one\-way implication from the vertex layer to abc; what the structural side closes is the criterion and the ledger — one landing point, and the landing point is a registered proposition\. The dimension "level autonomy", once seemingly independent, is eliminated entirely — by deriving directly from $\Theta$, without borrowing from the open paper\.
 
 **Proposition \(level ≡ density\)\.** Let $k=5+39366j$\. Then $\ln c_{k}=\ln c_{5}+39366j\ln23$, and substitution gives
 
@@ -1550,7 +1552,7 @@ $\Theta(k)\ge0\iff\rho(b_{k})\ge\rho(b_{5})\,e^{47703\,j}$
 
 This step is decisive: $j$ appears in no structural quantity, entering only as the linear bill $-77751j$, with the relative growth of $\rho$ as the sole offsetting term\. So "whether $j\ge1$ drops out" is not another criterion and needs no import from the open paper; it is the equivalent rewriting of "whether $\rho$ piles up"\. The previous version treated it as an independent criterion, booking one thing twice\.
 
-Hence only one point remains, and it is a single inequality\. One thing is fixed first, so that it is not later read as two ranges: chain uniqueness gives $\sup_{\text{global}}q=\sup_{k}q(23^{k}-2)$, this family being the only survivor after structural exclusion over the whole domain — asserting this chain is asserting the global domain\. The two are not two ranges but two names for one $\sup$\. The inequality is:
+Hence one point remains, and it is a single inequality — but its status is a registration\. Chain uniqueness is itself a conjecture registered in this paper \(R\); when it holds, $\sup_{\text{global}}q=\sup_{k}q(p^{k}-2)$, and the two ranges merge into one $\sup$\. So the following is a single inequality under the premise that this chain carries the global $\sup$:
 
 $\rho(b_{39371})\ge\rho(b_{5})\,e^{47703}=19683\,e^{47703}=2.0\times10^{20721}\ \Longleftrightarrow\ \rho_{\text{nc}}(b_{39371})\ge10^{20717}$
 
@@ -1562,17 +1564,114 @@ A uniform lower bound for $\mathrm{rad}$ is the landing itself, not an extra ite
 
 $\sup_{\text{global}}q=\sup_{k}q(23^{k}-2)$
 
-so "this chain" and "the global domain" are indistinguishable on this $\sup$: asserting this chain is thereby asserting the global domain\. Writing it in $\mathrm{rad}$ form does not make it a new requirement, nor does it add a layer because this chain carries the global $\sup$\.
+so "this chain" and "the global domain" merge on this $\sup$ only when chain uniqueness holds, and that merge depends on that one registration\. Writing it in $\mathrm{rad}$ form does not make it a new requirement, but every "global" reading in this section hangs on that registration\.
 
 The point\-constancy of $q_{0}$: resolved\. $q_{0}$ can be written explicitly in 2 and 3 and recomputed digit by digit, so it never was "a reading back\-solved from 6436343"; and "measuring the global domain with a single\-point value" not only need not be avoided, it is the only procedure chain uniqueness permits — the point $k=5$ is the representative of the global $\sup$\.
 
-In one sentence: **the global maximum quality is proved — the vertex **$q_{0}=1.6299116841$**, the record point **$(2,\ 3^{10}\cdot109,\ 23^{5})$**; the admission screen divides the global domain, the vertex cross\-lock is fixed, higher\-order candidates are excluded by the tax, and the three\-stage chain closes at this vertex\.** The landing point is one single\-variable inequality, its boundary values calibrated, no further compression possible\.
+In one sentence: **the vertex's values and ledger are closed** — $q_{0}=1.6299116841$, the fixed point $(2,\ 3^{10}\cdot109,\ 23^{5})$, $\rho(b_{5})=3^{9}$, $v_{3}=10$, period $39366$; the criterion is written as one skeleton\-free line; the second and third quality groups fall below $q_{0}$ under that same criterion \($0.9742$, $0.9160$, machine\-checked\)\. **What is not closed is the "global" step:** the pointwise per\-$k$ inequality on the single chain, the equality of sups, chain uniqueness, and the global exclusion of mixed\-power skeletons — four items from one source, registered together as open leg R\. The boundary values are calibrated; "whether this is the global supremum" is demoted to a registration and no longer written as proved\.
 
 The last step can now be stated: $\delta=0.3865$ is not an externally supplied parameter\. From $\delta=1-1/q_{0}$ with $q_{0}=1.6299116841$,
 
 $\frac{1}{q_{0}}=0.6135301745,\qquad \delta=1-\frac{1}{q_{0}}=0.3864698255$
 
 agreeing digit by digit with the 0\.3865 used throughout\. Since $q_{0}$ is now written explicitly in 2 and 3, $\delta$ becomes a derivable quantity too — the constant term in the reduction is no longer a hypothesis but a reading of the core\. The earlier phrase "the third layer swallows the first two" is thereby rewritten as: the third layer has been absorbed by 2 and 3, and the first two are stabilised accordingly\. What remains is only the "up to finitely many exceptions" of the reduction itself, which is precisely \(c\) of the conclusion section — the endpoint of this paper's reduction, not something outside its scope\.
+
+# The Assertion Section: the Criterion as One Skeleton\-Free Line, the Second and Third Quality Groups Booked Side by Side
+
+This section rewrites the criterion from a single\-chain special case into a skeleton\-free identity, then lays the three record points out side by side\. The stratification is the whole content: **Assertions A, B and C are provable**, **Criterion Group H is a personal\-experience classification criterion and not a theorem**, and **registration R is an open leg**\. The three do not borrow one another's status\.
+
+## Assertion A: the skeleton\-free form of the ledger crossing \(provable\)
+
+**Assertion A\.** Let $(a,b,c)$ be a coprime triple of positive integers with $a+b=c$, $q=\ln c/\ln\mathrm{rad}(abc)$, $q_{0}=1.6299116841$, $\delta=1-1/q_{0}$, and write $\kappa=\mathrm{rad}(a)\,\mathrm{rad}(c)$\. Then
+
+$\rho(b)\ \ge\ \kappa\,b\,c^{-1/q_{0}}\iff q\ge q_{0}$
+
+**Proof\.** By multiplicativity of $\mathrm{rad}$ and $\mathrm{rad}(b)=b/\rho(b)$,
+
+$\ln\mathrm{rad}(abc)=\ln\kappa+\ln b-\ln\rho(b)$
+
+so $q\ge q_{0}\iff\ln c\ge q_{0}[\ln\kappa+\ln b-\ln\rho(b)]$, i\.e\. $q_{0}\ln\rho(b)\ge q_{0}\ln\kappa+q_{0}\ln b-\ln c$; dividing by $q_{0}$ and using $\ln c/q_{0}=\ln c-\delta\ln c$ gives $\ln\rho(b)\ge\ln\kappa+\ln b-\frac{1}{q_{0}}\ln c$, and exponentiating yields the claim\. $\square$
+
+Three points must be written with it:
+
+\(i\) Assertion A contains no approximation\. $b=c-a$ is used only when a concrete triple is substituted; the derivation uses only multiplicativity of $\mathrm{rad}$\.
+
+\(ii\) **The constant $46$ is the value of $\kappa$ at $a=2,\ c=23^{5}$** \($46=2\cdot23$\), not a universal constant\. The criterion written earlier as $46\,c^{\delta}$ is Assertion A specialised to the single chain $a=2,\ c=p^{k}$; on any other skeleton one must go back to $\kappa$ itself\.
+
+\(iii\) The earlier approximate form $\kappa c^{\delta}$ differs from the identity by the factor $b/c$: at the three points $b/c$ is $0.9999997$, $0.9999975$ and $1-4.9\times10^{-12}$, which does not affect any verdict\.
+
+## Assertion B: ratio readings of the three record points \(machine\-checkable\)
+
+Write $R=\rho(b)\big/\big(\kappa\,b\,c^{-1/q_{0}}\big)$; then $R\ge1\iff q\ge q_{0}$\. The three record points:
+
+```{=latex}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Point & $\kappa$ & $\rho(b)$ & threshold & $R$ & $q$ & $\omega(abc)$ & concentration\\
+\midrule
+Vertex & 46 & 19683 & 19683.0 & 1.000000 & 1.629912 & 4 & 1.000\\
+Second & 506 & 459375 & 471558.3 & 0.974164 & 1.625991 & 6 & 0.823\\
+Third & 744990 & 797865809219 & $8.710\times10^{11}$ & 0.916007 & 1.623490 & 8 & 0.669\\
+\bottomrule
+\end{tabular}
+\end{center}
+```
+
+Vertex $(2,\ 3^{10}\cdot109,\ 23^{5})$; Second $(11^{2},\ 3^{2}5^{6}7^{3},\ 2^{21}\cdot23)$; Third $(19\cdot1307,\ 7\cdot29^{2}31^{8},\ 2^{8}3^{22}5^{4})$\. Readings rounded to six decimals; the exact values, and $\Theta=0$, $-0.0427$, $-0.1430$, are in the text\.
+
+**Reading\.** The order of $R$, the order of $q$, the reverse order of $\omega$, and the order of single\-core concentration all run the same way\. They are not four coincidentally aligned readings; they are four projections of one thing: **the surplus of the deep core at the $c$ end must cover the tax of every shallow factor at the three ends, and each additional support element adds one more item of tax\.**
+
+**Shape of the runner\-up's gap\.** $R=0.97416$: $\rho(b)$ is short by $2.652\%$\. But $\rho(b)$ takes integer values, and changing $\rho(b)$ changes $b$, hence $c$ and $\kappa$, all three moving together; "closing $2.652\%$" is therefore not a free operation — the gap can only be closed by changing the triple, not by tuning\.
+
+**Shape of the third's gap\.** $R=0.91601$, short by $9.17\%$\. The single heaviest item of tax is the $q_{0}\ln1307=11.6954$ carried by the $a$\-side $1307$, more than a third of the whole bill; $1307$ is a four\-digit prime, pure tax on entry, which is the direct price of a composite $a$ instead of a core constant\.
+
+**Tightness reading\.** Both lie within a tenth below the threshold, so this criterion has **no margin** on mixed\-power skeletons\. That decides the writing of §Registration R: any bound built on magnitude estimates must misjudge at these two points\.
+
+## Criterion Group H: structural classification criteria \(personal\-experience classification criteria, not theorems\)
+
+The following three serve to classify record points\. **They are classification habits read off the record points, not proofs**; anyone citing this group must cite it with this marking\.
+
+**H2 \(authorisation\)\.** The deep power of $b$ must come from some $q$\-adic truncation identity: there exist a prime $q$ and an integer $m$ with $v_{q}(X-Y)=m$ and $Y$ a core constant\.
+
+|Triple|deepest $q$\-adic depth|from a truncation identity|
+|---|---|---|
+|This chain|$v_{3}(23^{5}-2)=10=2\cdot5$|yes \(ten\-digit truncation of $\sqrt[5]{2}$, $\eta=2$\)|
+|Second|the $2$\-adic orbit of $23$ capped at $v_{2}\le6$; $v_{3}(b)=2$ with no identity|no|
+|Third|$v_{3}(2^{8}5^{4}-1)=1$; $v_{3}(b)=0$|no|
+
+**H3 \(economy\)\.** The three ends must take the minimum support size at that $c$\-scale: each extra element of $\omega(abc)$ adds one item of tax of order $q_{0}\ln r$\. The $\omega=4$ of this chain is the minimal shape "one for $a$, two for $b$, one for $c$"\.
+
+**H4 \(concentration\)\.** The depth of the deepest single core at the $c$ end, as a fraction of $\ln c$, must approach $1$\. This is a reading, not a threshold: $1.000$, $0.823$, $0.669$ fall in step with $R$\.
+
+## Assertion C: inside this family's skeleton, four conditions hold at one point alone \(provable, within that skeleton\)
+
+**Assertion C\.** Restrict to the skeleton $a=2$, $c=p^{k}$ \($p$ an odd prime, $k\ge 2$, $b=p^{k}-2\)\. If Assertion A holds with equality \($R=1$\) and H2, H3 both hold, then $(p,k)=(23,5)$\.
+
+**Basis\.** Equality in Assertion A gives $\rho(b)=\kappa b c^{-1/q_{0}}$; H2 requires $p$ to be the integral truncation of $u^{k}=2$ in $\mathbb{Z}_{3}$, and the depth lock gives $v_{3}(23^{k}-2)\ge10\iff k\equiv5\pmod{39366}$; the capacity constraint of H3 gives $k\le6.08$ \(intersection of $C=18.246$, $D=0.62991\ln c+6.241$\); the two squeeze to $k=5$, and back\-substitution into $u^{5}=2$ gives the unique truncation $p=23$\. H4 then reads $1$ at that point automatically\.
+
+**Scope\.** Assertion C holds inside that skeleton only\. It is **not** "only one point in the whole domain", and it is **not** "all mixed\-power skeletons are excluded" — the latter lies outside what this paper proves\.
+
+## Registration R: the open leg
+
+**R\.** Whether a mixed\-power triple with $q\gt q_{0}$ exists \($a$ and $c$ each carrying two or more prime factors\) is undecided\. Registered as a conjecture; not listed as a theorem, not part of the abstract's claim\.
+
+**The reason for registering is not that it is hard to compute, but that the margin forbids any coarse bound\.** The runner\-up and third lie only $2.652\%$ and $9.17\%$ short of crossing\. Any bound resting on magnitude estimates \(crude $\rho(b)\le b/3$, capacity estimates, expectation arguments\) errs by orders of magnitude at these two points and must misjudge; a bound able to exclude the whole domain must be exact to the integer lattice\. Being exact to the lattice is equivalent to factoring $b$ point by point over every skeleton — the same leg as abc itself\.
+
+**So R adds no new gap, and cannot be bypassed through A, B or C\.** Assertion A writes the criterion in skeleton\-free form that makes the location of the verdict explicit; it supplies no upper bound for $\rho(b)$, and therefore does not replace R\. The pointwise per\-$k$ inequality on the single chain, the equality of sups, and chain uniqueness are of one source with R and are booked under R\.
+
+## Machine\-checked correspondence
+
+The four numerical conclusions of this section have counterparts on the Lean side \(toolchain leanprover/lean4:v4\.38\.0\-rc2; the main ledger imports only Lean\):
+
+|Content|Lean record|Grade|
+|---|---|---|
+|$q_{0}\gt44/27\gt q(\#2)$|`AbcCore.q0_gt_44_27`, `AbcCore.r2_below`|machine\-checked \(`native_decide`, 208\-bit integers\)|
+|$q_{0}\gt13/8\gt q(\#3)$|`AbcCore.q0_gt_13_8`, `AbcCore.r3_below`|machine\-checked \(126\-bit integers\)|
+|$\mathrm{rad}$ / $\rho$ readings of the three triples|`AbcCore.rad_vertex3`, `AbcCore.rad_second`, `AbcCore.rad_third`|machine\-checked|
+|"candidate seat = this family"|`AbcCore.survivor_iff_admit`|definitional reading, **not an exclusion theorem**|
+
+The last row is what V9 must state: `chainAdmit` writes `a = 2` into the predicate, so skeletons with $a\ne2$ are rejected by definition — a scope declaration, not an exclusion theorem\. The exclusion of the second and third quality groups rests on the first two rows, not on this predicate\.
 
 # Where the Criterion Paper's Verdict on "Generalized abc" Lands: the Verdict Holds, the Object Must Be Named
 
@@ -1594,7 +1693,7 @@ This section records only what has been machine\-checked, together with its grad
 
 ## The main ledger: kernel only
 
-AbcCore\.lean now holds 92 theorems, 34 definitions and 11 examples, with **0 sorry and 0 bare axioms**\. The theorems rest either on the kernel or on native\_decide witnesses, and the trust base is recorded grade by grade: the **kernel grade** gives $[\mathrm{propext},\ \mathrm{Classical.choice},\ \mathrm{Quot.sound}]$, which is Lean's trust base; the **machine\-checked grade** gives the native\_decide witness constants, which are compiler evaluation results, not kernel derivations\. Both grades are always named; neither is passed off as the other\.
+AbcCore\.lean now holds 100 theorems, 34 definitions and 11 examples, with **0 sorry and 0 bare axioms** \(V9 adds eight: three families of core\-support readings for the second and third quality groups, four bracketing inequalities for $q_{0}$ against $q(\#2)$ and $q(\#3)$, and one confluence\)\. The theorems rest either on the kernel or on native\_decide witnesses, and the trust base is recorded grade by grade: the **kernel grade** gives $[\mathrm{propext},\ \mathrm{Classical.choice},\ \mathrm{Quot.sound}]$, which is Lean's trust base; the **machine\-checked grade** gives the native\_decide witness constants, which are compiler evaluation results, not kernel derivations\. Both grades are always named; neither is passed off as the other\.
 
 ## The tax\-lemma layer: multiplicativity, additivity and vertex depth
 
@@ -1626,7 +1725,7 @@ The admission screen had only a prose statement so far; this version turns it in
 
 - **vertex\_domain\_pred**: the vertex lies in the candidate seat and passes the four gates, **machine\-checked grade**, resting on 5 native\_decide witnesses \(rad\_vertex, rho\_vertex, v3\_depth, and the two of vertex\_pred\)\.
 
-One thing must be said here, because it is easy to read backwards: **these four give the mechanical correspondence “candidate seat = this family”; they are not a proof that the sups are equal\.** $\sup_{\text{global}}q=\sup_{k}q(23^{k}-2)$ is still carried by chain uniqueness, and on the Lean side there is no theorem for it\. So this paper does not change the sentence “no proof term on the Lean side”; it splits it in two: the filtered domain has predicate theorems, the equality of sups does not\.
+One thing must be said here, because it is easy to read backwards: **these four give the mechanical correspondence "candidate seat = this family"; they are not a proof that the sups are equal, and they are not an exclusion theorem\.** The first three rest on `Iff.rfl` and definition unfolding and are **definitional registrations**: `chainAdmit` writes $a=2$ into the predicate, so skeletons with $a\ne2$ are rejected by definition, not excluded by any theorem — the second and third quality groups are exactly of this kind\. $\sup_{\text{global}}q=\sup_{k}q(23^{k}-2)$ hangs on chain uniqueness, which from V9 on is folded into registration R\. So this paper does not change the sentence "no proof term on the Lean side"; it splits it into three halves: the filtered domain has definitional readings, the tax\-lemma layer has kernel\-grade theorems, and the equality of sups has neither\.
 
 ## Three points of wording corrected
 
@@ -1665,4 +1764,4 @@ All archived papers cited here are listed in this section as Zenodo DOIs only; n
 
 - open paper \($\delta_{\mathrm{OPEN}}$ and the phase\-node proportion; the numbering and phase system of this series follow that paper\): [https://doi\.org/10\.5281/zenodo\.24055857](https://doi.org/10.5281/zenodo.24055857)
 
-> （注：部分内容由豆包工作 AI 生成）
+> \(Note: part of the content was generated by Doubao Work AI\.\)

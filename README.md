@@ -1,8 +1,8 @@
-# Two-Domain Cores, Operators, and the Maximum-Quality Proof of abc: A Window-Closing Criterion Isomorphic to the open Paper
+# Two-Domain Cores, Operators, and the Maximum-Quality Criterion for abc: A Window-Closing Criterion Isomorphic to the open Paper
 
-**Author:** sagaistrue · **Writing and checking assistant:** Doubao (AI) · **Version:** V8 · **Date:** 2026-12-21
+**Author:** sagaistrue · **Writing and checking assistant:** Doubao (AI) · **Version:** V9 · **Date:** 2026-12-24
 
-> This repository carries the Lean 4 formal ledger and the V8 manuscript for the abc paper. The manuscript record lives in the preprint server and the Zenodo deposits listed below; this repo is the public code and verification entry point.
+> This repository carries the Lean 4 formal ledger and the V9 manuscript for the abc paper. V9 revises the claim under review: it proves the criterion, not abc itself, and registers global optimality as an open leg. The manuscript record lives in the preprint server and the Zenodo deposits listed below; this repo is the public code and verification entry point.
 
 ## Overview
 
@@ -20,15 +20,15 @@ On the 3-adic side, 23 is the ten-digit truncation of the fifth root of 2 in $\m
 
 Written as a tax ledger, the criterion $\Theta=\ln c-q_0\ln\operatorname{rad}\ge 0$ collapses to $\rho(b)<46\,c^{\delta}$ with $\delta=1-1/q_0=0.3864698255$; equality holds at $k=5$ with ratio $1.0000003$, because $\delta$ is solved back from that very point. The capacity–demand intersection gives $C=18.246$, $D(k)=0.62991\ln c+6.241$, hence $\ln c_\times=19.058$ and $k_\times=6.08$: $k=5$ lies inside capacity and every $k\ge 7$ exceeds it.
 
-The conclusion is recorded in two separate layers, not merged into one sentence: the vertex layer, $\sup q=q_0$ over the global domain, is equivalent to $\rho(23^k-2)<46\cdot23^{k\delta}$ for all $k>5$ with equality at $k=5$; abc itself (for every $\epsilon>0$ at most finitely many exceptions, equivalently $\limsup q\le 1$ when the numbering is global) is implied by the vertex layer. The constant form $c\le C\cdot\operatorname{rad}$ is strictly stronger than abc and has been refuted by the family $(1,2^{4374}-1,2^{4374})$, so it lies between neither layer.
+The conclusion is registered in three layers, not merged into one sentence. **Proved (including machine-checked):** the vertex values and the six-digit bracket for $q_0$, 3-adic depth locking with period $39366$, the skeleton-free identity of the criterion $\rho(b)\ge\operatorname{rad}(a)\operatorname{rad}(c)\,b\,c^{-1/q_0}$, the fact that inside this family's skeleton the four criteria hold at $k=5$ alone, and the second and third quality groups falling below $q_0$ (ratios $0.9742$, $0.9160$). **Classification criteria (personal-experience, not theorems):** authorisation, economy, concentration. **Open legs (registered as conjectures):** the pointwise per-$k$ inequality $\rho(23^k-2)<46\cdot23^{k\delta}$ on the single chain, $\sup q=q_0$ over the global domain, chain uniqueness, and the global exclusion of mixed-power skeletons. The constant form $c\le C\cdot\operatorname{rad}$ is strictly stronger than abc and has been refuted by the family $(1,2^{4374}-1,2^{4374})$, so it lies in none of the three layers.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
 | `lean/` | Lean 4 source: main ledger `AbcCore.lean`, tax-lemma layer `AbcTax.lean`, trust-base check `Verify.lean`, toolchain and reproduce notes |
-| `manuscript/` | V8 manuscript: English source `.md`, Chinese source `.md`, English and Chinese PDF |
-| `disclosure/` | Bilingual AI-use disclosure (V8, 6 pages) |
+| `manuscript/` | V9 manuscript: English source `.md`, Chinese source `.md`, English and Chinese PDF |
+| `disclosure/` | Bilingual AI-use disclosure (written at V8, 6 pages; the AI-use methodology is unchanged in V9, which only revises the claim) |
 
 ## Lean formal ledger
 
@@ -36,7 +36,7 @@ The conclusion is recorded in two separate layers, not merged into one sentence:
 
 | File | Depends on | Scale | Status |
 |---|---|---|---|
-| `AbcCore.lean` | `import Lean` only, no Mathlib | 92 theorem / 34 def / 11 example / 14 `#eval` | 0 sorry, 0 bare axiom |
+| `AbcCore.lean` | `import Lean` only, no Mathlib | 100 theorem / 34 def / 11 example / 14 `#eval` | 0 sorry, 0 bare axiom |
 | `AbcTax.lean` | Mathlib (`Nat.Prime.Basic`, `Nat.Factorization.Basic`, `List.Nodup`, `BigOperators.Group.Finset.Basic`) + `AbcCore` | 25 theorem / 2 def (`rhoSet`, `depthOf`) | 0 sorry, 0 bare axiom |
 | `Verify.lean` | trust-base check | four `does not depend on any axioms` witnesses; the six universal theorems rest on the Lean trust base `[propext, Classical.choice, Quot.sound]`; five `native_decide` witnesses recorded separately | — |
 
@@ -58,13 +58,14 @@ To verify only the main ledger without fetching Mathlib, replace `lakefile.toml`
 
 ## Scope and ledger boundary
 
-- The ledger registers only the mechanically checkable layer. The equality of the two sups is carried by chain uniqueness in the manuscript; the four grades are decision criteria, not mathematical propositions, and are not written as theorems in Lean.
+- The ledger registers only the mechanically checkable layer. The equality of the two sups is registered as a conjecture in the manuscript (open leg R); `survivor_iff_admit` is definitional (`Iff.rfl`), so "candidate seat = this family" is a scope declaration, not an exclusion theorem. The four grades and Criterion Group H are decision criteria, not mathematical propositions, and are not written as theorems in Lean.
 - Excluded and counterexample families do not enter the comparison of this family. The vertex column stands on its own and does not compare height with other families.
 - Real logarithms are avoided: every comparison of $q_0=\ln c/\ln\operatorname{rad}$ is replaced by an integer-power comparison ($q_0<u/v \iff c^v<\operatorname{rad}^u$).
 
 ## Deposits and links
 
-- Preprints.org submission: **Preprints-252104** (under editorial screening), manuscript V8.
+- Preprints.org submission: **Preprints-252104**, manuscript V8.
+- Hexagon submission **hexagon:2612.06241v1**, V8 under review, V9 revision in preparation of resubmission.
 - Related Zenodo records:
   - Strong even partitions: [10.5281/zenodo.25152337](https://doi.org/10.5281/zenodo.25152337)
   - Dynamical mathematics baseline: [10.5281/zenodo.23112581](https://doi.org/10.5281/zenodo.23112581)
@@ -81,10 +82,10 @@ Doubao (AI) was used as a writing and checking assistant: draft wording and bili
 
 ## 中文说明
 
-本仓库为 abc 论文 V8 的 Lean 4 形式化账本与稿件公开入口。论文记录见下方预印本与 Zenodo 归档，仓库负责代码与可核验证明的展示。
+本仓库为 abc 论文 V9 的 Lean 4 形式化账本与稿件公开入口。V9 按审稿意见改口径：证明的是判据、不是 abc 本体，全域最优性登记为开放腿。论文记录见下方预印本与 Zenodo 归档，仓库负责代码与可核验证明的展示。
 
-**账本**：`AbcCore.lean` 仅依赖 `Lean`，92 theorem / 34 def / 11 example / 14 `#eval`，0 sorry、0 裸公理；`AbcTax.lean` 依赖 Mathlib 与主账本，25 theorem / 2 def，0 sorry、0 裸公理；`Verify.lean` 做信任基核验。工具链 `leanprover/lean4:v4.38.0-rc2`，mathlib 钉在提交 `5318d0d…`。
+**账本**：`AbcCore.lean` 仅依赖 `Lean`，100 theorem / 34 def / 11 example / 14 `#eval`，0 sorry、0 裸公理；`AbcTax.lean` 依赖 Mathlib 与主账本，25 theorem / 2 def，0 sorry、0 裸公理；`Verify.lean` 做信任基核验。工具链 `leanprover/lean4:v4.38.0-rc2`，mathlib 钉在提交 `5318d0d…`。
 
-**范围边界**：账本只登记可机械核验的一层；两 sup 相等由正文链唯一性承担；四档是判定标准、不是数学命题，不写成 Lean 定理；出局族、反例族不进本族对照。
+**范围边界**：账本只登记可机械核验的一层；两 sup 相等在正文登记为 conjecture（开放腿 R）；`survivor_iff_admit` 是定义直读（`Iff.rfl`），故“候选席 = 本族”是范围声明、不是排除定理；四档与判据组 H 是判定标准、不是数学命题，不写成 Lean 定理。
 
 **AI 使用**：Doubao 仅作写作与核查助手；全部定义、定理、判据、落档与最终判断归作者；AI 不署名、不担责；双语披露见 `disclosure/`。

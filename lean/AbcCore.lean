@@ -915,7 +915,7 @@ theorem ledger_rows : exclusionLedger.length = 2 := by rfl
 inductive ScreenedClass
   | off_residue       -- k ≢ 5 (mod 39366)：不满足周期锁定深度（命中类见 depth_locked）
   | other_qadic       -- 其他 q-adic 大素因子：准入资格不成立
-  | general_triple    -- 一般合数 c、任意 a/b 三元组：不满足 a=2、c=p^k、b=p^k−2 的准入框架
+  | general_triple    -- 论域设定：不满足 a=2、c=p^k、b=p^k−2 的三元组不在本文论域内（范围声明，非排除定理）
 
 structure ScreenedRow where
   cls : ScreenedClass
@@ -924,7 +924,7 @@ structure ScreenedRow where
 def screenedLedger : List ScreenedRow :=
   [ ⟨.off_residue, "不满足周期锁定深度（命中类 k≡5 mod 39366，depth_locked 锁到 3¹⁰），结构排除出局"⟩,
     ⟨.other_qadic, "非定点链族：准入资格不成立，交税即出局，不与顶点比数值"⟩,
-    ⟨.general_triple, "不满足 a=2、c=p^k、b=p^k−2 的准入框架，不进场"⟩ ]
+    ⟨.general_triple, "论域设定行：a≠2 的骨架不在本文论域内。这是范围声明，不是排除定理；其账面比较见十七节 r2_below / r3_below"⟩ ]
 
 theorem screened_rows : screenedLedger.length = 3 := by rfl
 
@@ -1110,17 +1110,21 @@ run_cmd do
     let axs ← Lean.collectAxioms row.via
     logInfo m!"[账本] 依据 {row.via}  公理={axs.toList}"
 
-/-! ## 十六、最大质量证明的逻辑链（分层账本）
-  四段链逐段标注依据与档位；全域经结构排除后仅剩本族（出局即不进场），本族顶点即全域最高质量。
-  Lean 侧：过滤域写为谓词定理（`survivor_iff_admit`，定义直读）；不对出局族立数值上界
-  theorem、不设 axiom；sup 相等等式由链唯一性承担，账本以落档条目登记（技术栏）。
+/-! ## 十六、最大质量判据的逻辑链（分层账本，V9 口径）
+  四段链逐段标注依据与档位。三条线分开登记，互不借档：
+    · 已证（内核档 / 机检档）：准入谓词的划分、本族在 23 链上的逐 k 不等式、#2/#3 的账面低于 q0。
+    · 定义直读：候选席 = 本族。`chainAdmit` 把 `a = 2` 写进谓词，故 `a ≠ 2` 的骨架被定义判否——
+      这是论域设定，不是排除定理；Lean 侧不对任何外族立数值上界，也不设 axiom。
+    · 登记（conjecture）：单链逐 k 不等式的全 k 形式、sup 相等、链唯一性、混合幂全域排除，四者同源，
+      一并登记在开放腿 R 名下，不进已证列。
 
-  A 准入：起点论域即全体三元组，准入筛全域划分；唯一够格的族 (a=2, b=23^k−2, c=23^k)；3-adic 周期锁定、
-     偶指数排除、分层深度上界，均由已证全称律支撑。
+  A 准入：论域由准入谓词划定；其中够格的族 (a=2, b=p^k−2, c=p^k) 的结构约束（3-adic 周期锁定、
+     偶指数排除、分层深度上界）由已证全称律支撑。
   B 交叉定点：记录点 (2, 23^5−2, 23^5) 过四门（rad 税基、ρ、深度、q 夹逼）。
-  C 高阶排除：已证律排除的类进 exclusionLedger / layerLedger；准入筛除类进 screenedLedger，结构排除出局、不进场。
-  D 全域顶点：全域经结构排除后仅剩本族（候选席 = 本族，`Survivor`/`chainAdmit` 定义直读），
-     记录点即本族顶点、四门过；出局族不进场，不存在第二套 sup，也没有与顶点比高度这一步。
+  C 高阶排除：已证律排除的类进 exclusionLedger / layerLedger；准入谓词外的类进 screenedLedger，
+     标为论域设定，不称结构排除。
+  D 全域顶点（登记项）：候选席 = 本族是定义直读；sup 相等挂链唯一性，链唯一性是 conjecture，
+     不是本账本所证内容。
 -/
 
 /-- 四道门：可数（枚举得完）/ 可列（写得出迭代表达）/ 可定义（给得出判定条件）/
@@ -1168,9 +1172,9 @@ def verdictLedger : List Verdict :=
     -- 6. 盒内抽样佐证：N≤200 机检，可数；仅佐证，不承担排除
     ⟨"盒内抽样佐证 N≤200", ⟨true, false, true, false⟩,
       `AbcCore.box200_tight, "抽样佐证，不承担排除；盒内最高 1.42657"⟩,
-    -- 7. 全域唯一存活族：候选席 = 本族（过滤域定义直读），本族顶点即全域最高质量
-    ⟨"本族为全域唯一存活族（本族顶点即全域最高质量）", ⟨false, false, true, false⟩,
-      `AbcCore.survivor_iff_admit, "全域经结构排除后仅剩本族：出局即不进候选席（不比较数值界）；候选席=本族（定义直读），记录点在其内且四门过"⟩,
+    -- 7. 论域设定：候选席 = 本族。这是定义性登记，不是排除定理
+    ⟨"论域设定：候选席 = 本族（定义性登记，不排除任何外族）", ⟨false, false, true, false⟩,
+      `AbcCore.survivor_iff_admit, "chainAdmit 把 a=2 写入谓词，故 a≠2 的骨架被定义判否；这是论域设定、范围声明，不比较数值界，也不是排除定理"⟩,
     -- 8. 非命中周期类：不满足周期锁定深度，结构排除出局
     ⟨"非命中周期类", ⟨false, false, true, false⟩,
       `AbcCore.screened_rows, "不满足周期锁定深度（命中类 k≡5 mod 39366），结构排除出局"⟩,
@@ -1183,9 +1187,10 @@ def verdictLedger : List Verdict :=
 
 theorem verdict_rows : verdictLedger.length = 10 := by rfl
 
-/-- 本族为全域唯一存活族，本族顶点即全域最高质量；落可定义档，账本以落档条目登记。 -/
+/-- 第 7 行是论域设定（候选席 = 本族，定义性登记，不排除任何外族）；落可定义档。
+    注意该行依据是 `Iff.rfl` 型的定义直读，不承担"全域唯一存活族"的证明义务。 -/
 theorem global_verdict_grade :
-    (verdictLedger.find? (fun v => v.name = "本族为全域唯一存活族（本族顶点即全域最高质量）")).map (fun v => gradeOf v.gates) =
+    (verdictLedger.find? (fun v => v.name = "论域设定：候选席 = 本族（定义性登记，不排除任何外族）")).map (fun v => gradeOf v.gates) =
     some .definable := by native_decide
 
 /-- 逻辑链四段：段名、支撑依据、备注。依据只挂已证定理；准入筛除类不进支撑列。 -/
@@ -1193,7 +1198,7 @@ inductive ChainStage
   | A_admit      -- 准入
   | B_crosspoint -- 交叉定点
   | C_exclude    -- 高阶排除
-  | D_global     -- 全域顶点（本族顶点即全域最高质量）
+  | D_global     -- 全域顶点（登记项：sup 相等挂链唯一性）
 
 structure ChainRow where
   stage : ChainStage
@@ -1212,7 +1217,53 @@ def chainLedger : List ChainRow :=
       "已证全称律排除不进场的类；盒内 N≤200 仅作抽样佐证，不作排除依据"⟩,
     ⟨.D_global,
       [`AbcCore.survivor_iff_admit, `AbcCore.vertex_domain_pred],
-      "全域经结构排除后仅剩本族：候选席=本族（定义直读），记录点在其内且四门过；出局族不进场，不比数值界"⟩ ]
+      "论域登记：候选席=本族是定义直读，记录点在其内且四门过；sup 相等与链唯一性登记为 conjecture（开放腿 R），非本账本所证"⟩ ]
 
 theorem chain_rows : chainLedger.length = 4 := by rfl
+/-! ## 十七、V9 断言篇的机检对应（第二、第三质量组）
+  本节把断言 B 的三组读数与两条夹逼不等式落成机检项。口径声明：
+    · 只证「账面数值关系」，不证任何骨架的全域排除。
+    · 两条夹逼链是 q0 与 q(#2)、q(#3) 的比较，用小分母有理数夹住，
+      不引入实数对数，故 native_decide 可判。
+    · 第二、第三质量组的出局依据是本节的账面判定；`chainAdmit` 谓词不含它们，
+      那是论域设定（十六节 D 段），不作排除定理引用。
+-/
+
+/-- 本链顶点三元组的核支撑读数：rad(c)=23、rad(a)·rad(b)·rad(c)=15042。 -/
+theorem rad_vertex3 :
+    rad 6436343 = 23 ∧ rad 2 * rad 6436341 * rad 6436343 = 15042 := by
+  refine ⟨?_, ?_⟩ <;> native_decide
+
+/-- 第二质量组的核支撑读数：a=11²、b=3²5⁶7³、c=2²¹·23；rad(abc)=53130、ρ(b)=459375。 -/
+theorem rad_second :
+    rad 121 * rad 48234375 * rad 48234496 = 53130 ∧ rho 48234375 = 459375 := by
+  refine ⟨?_, ?_⟩ <;> native_decide
+
+/-- 第三质量组的核支撑读数：a=19·1307、b=7·29²·31⁸、c=2⁸3²²5⁴；rad(abc)=4688222070。 -/
+theorem rad_third :
+    rad 24833 * rad 5020969537415167 * rad 5020969537440000 = 4688222070 ∧
+    rho 5020969537415167 = 797865809219 := by
+  refine ⟨?_, ?_⟩ <;> native_decide
+
+/-- q0 下界的有理夹逼：q0 = ln 6436343 / ln 15042 > 44/27。
+    等价于 15042^44 < 6436343^27（两边取 ln 后同除 27·ln15042）。 -/
+theorem q0_gt_44_27 : 15042^44 < 6436343^27 := by native_decide
+
+/-- q0 的另一条有理夹逼：q0 > 13/8，等价于 15042^13 < 6436343^8。 -/
+theorem q0_gt_13_8 : 15042^13 < 6436343^8 := by native_decide
+
+/-- 第二质量组账面低于 q0：q(#2) = ln c / ln rad(abc) < 44/27。
+    即 48234496^27 < 53130^44，与 `q0_gt_44_27` 合成 q(#2) < q0。 -/
+theorem r2_below : 48234496^27 < 53130^44 := by native_decide
+
+/-- 第三质量组账面低于 q0：q(#3) < 13/8，即 5020969537440000^8 < 4688222070^13。 -/
+theorem r3_below : 5020969537440000^8 < 4688222070^13 := by native_decide
+
+/-- 两条夹逼链的合流：q(#2) < 44/27 < q0、q(#3) < 13/8 < q0，
+    故两组账面都严格在 q0 之下，不触碰顶点。 -/
+theorem second_third_below_q0 :
+    (48234496^27 < 53130^44 ∧ 15042^44 < 6436343^27) ∧
+    (5020969537440000^8 < 4688222070^13 ∧ 15042^13 < 6436343^8) :=
+  ⟨⟨r2_below, q0_gt_44_27⟩, ⟨r3_below, q0_gt_13_8⟩⟩
+
 end AbcCore
