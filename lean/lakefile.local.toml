@@ -1,0 +1,13 @@
+name = "abc"
+defaultTargets = ["AbcCore", "AbcTax"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+path = "D:/lean/pkgs/mathlib4"
+
+[[lean_lib]]
+name = "AbcCore"
+
+[[lean_lib]]
+name = "AbcTax"

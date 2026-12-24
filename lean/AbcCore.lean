@@ -1266,4 +1266,84 @@ theorem second_third_below_q0 :
     (5020969537440000^8 < 4688222070^13 ∧ 15042^13 < 6436343^8) :=
   ⟨⟨r2_below, q0_gt_44_27⟩, ⟨r3_below, q0_gt_13_8⟩⟩
 
+/-! ## 十八、黄金链位置分类（链侧读数）
+  按连分数黄金链的两个节点 13/8=Φ_{+3}、5/3 对记录点做位置分类。
+  比较仍走整数幂：q < p/q0 ⟺ c^q0 < rad^p，不引实数。
+  本节只登记机检可核的位置读数；链上收敛子向 Φ 夹逼、全域 sup 相等
+  是结构判读，挂在开放腿 R 名下，不在本节立定理。
+-/
+
+/-- 高位段 (13/8, 5/3)：q 高于 13/8 且低于 5/3。 -/
+def inHighSegment (a b c : Nat) : Prop :=
+  qLtFrac a b c 5 3 = true ∧ qLtFrac a b c 13 8 = false
+
+/-- 顶点落在高位段内：13/8 < q0 < 5/3。 -/
+theorem vertex_in_high_segment : inHighSegment 2 6436341 6436343 := by
+  refine ⟨?_, ?_⟩ <;> native_decide
+
+/-- q0 低于 5/3：c^3 < rad^5。 -/
+theorem q0_below_5_3 : 6436343^3 < 15042^5 := by native_decide
+
+/-- q0 高于上一支下一节点 34/21：rad^34 < c^21。 -/
+theorem q0_above_34_21 : 15042^34 < 6436343^21 := by native_decide
+
+/-- #2 贴高位段下沿：13/8 < q(#2) < 5/3。 -/
+theorem second_in_high_segment :
+    qLtFrac 121 48234375 48234496 5 3 = true ∧
+    qLtFrac 121 48234375 48234496 13 8 = false := by
+  refine ⟨?_, ?_⟩ <;> native_decide
+
+/-- #3 已落到 13/8 之下（r3_below 的链侧读法）。 -/
+theorem third_below_13_8 :
+    qLtFrac 24833 5020969537415167 5020969537440000 13 8 = true := by
+  native_decide
+
+/-- 第四记录点 (1,2400,2401)：rad=210、ρ(b)=80。 -/
+theorem rad_fourth : rad (1*2400*2401) = 210 ∧ rho 2400 = 80 := by
+  refine ⟨?_, ?_⟩ <;> native_decide
+
+/-- 第四记录点落到 13/8 之下。 -/
+theorem fourth_below_13_8 : 2401^8 < 210^13 := by native_decide
+
+/-- 第四记录点低于 3/2。 -/
+theorem fourth_below_3_2 : 2401^2 < 210^3 := by native_decide
+
+/-- 从 m 中剥掉因子 d 至多 k 次，返回剥完的数（k 让步数可数）。 -/
+def stripP (d : Nat) : Nat → Nat → Nat
+  | 0, m => m
+  | k+1, m => if 2 ≤ d ∧ m % d = 0 then stripP d k (m / d) else m
+
+/-- 按试除计素因子个数：d 从 2 起递增，剥净即计数；剩 1 记 0，
+    d² > m 时剩下的 m 本身算一个素因子。步数由燃料 k 限定。
+    计的是「不同素因子个数」，与 rad 的素因子集一致。 -/
+def omegaFuel : Nat → Nat → Nat → Nat
+  | 0, _, _ => 0
+  | _, 0, _ => 0
+  | k+1, d, m =>
+      if m < 2 then 0
+      else if d * d > m then 1
+      else if 2 ≤ d ∧ m % d = 0 then 1 + omegaFuel k (d + 1) (stripP d 64 m)
+      else omegaFuel k (d + 1) m
+
+/-- 四点素因子个数 ω（在 rad 上计，与 abc 的素因子集相同；机检读数）。 -/
+theorem omega_counts :
+    omegaFuel 400 2 (rad 2 * rad 6436341 * rad 6436343) = 4 ∧
+    omegaFuel 400 2 (rad 121 * rad 48234375 * rad 48234496) = 6 ∧
+    omegaFuel 400 2 (rad 24833 * rad 5020969537415167 * rad 5020969537440000) = 8 ∧
+    omegaFuel 400 2 (rad 1 * rad 2400 * rad 2401) = 4 := by
+  refine ⟨?_, ⟨?_, ⟨?_, ?_⟩⟩⟩ <;> native_decide
+
+/-! ### 第十八节信任基 -/
+open Lean Elab Command in
+run_cmd do
+  let targets : List Name :=
+    [`AbcCore.vertex_in_high_segment, `AbcCore.q0_below_5_3,
+     `AbcCore.q0_above_34_21, `AbcCore.second_in_high_segment,
+     `AbcCore.third_below_13_8, `AbcCore.rad_fourth,
+     `AbcCore.fourth_below_13_8, `AbcCore.fourth_below_3_2,
+     `AbcCore.omega_counts]
+  for n in targets do
+    let axs ← Lean.collectAxioms n
+    logInfo m!"[{n}]  公理数={axs.toList.length}  {axs.toList}"
+
 end AbcCore

@@ -1,8 +1,8 @@
-# AbcCore.lean — abc 篇（V8）可形式化层
+# AbcCore.lean — abc 篇（V9）可形式化层
 
 Lean 4.38.0-rc2（本地原生 Windows + Mathlib，仅税引理层用）。主账本 `AbcCore.lean` 仍只 `import Lean`、不依赖 Mathlib，`lake build AbcCore` 通过（0 error / 0 warning）。税引理层单列在 `AbcTax.lean`，`lake build AbcTax` 通过（0 error / 0 warning）。
 
-## 已机器核验（92 个 theorem、11 个 example、34 个 def、14 行 `#eval`）
+## 已机器核验（109 个 theorem、11 个 example、37 个 def、14 行 `#eval`）
 
 | 组 | 内容 | 结果 |
 |---|---|---|
@@ -308,3 +308,25 @@ q = ln c / ln 30，所以 (1,80,81) → (3,125,128) 换的是同一税基上的�
 
 **落档口径（本版实现，待你定）**：四道门取「最高通过门」落档；另一种口径是四门全过才算。当前 `gradeOf` 为取最高门。
 
+
+
+## 十八、黄金链位置分类：链侧读数（本轮新增，机检）
+
+按连分数黄金链的两个节点 13/8 = Φ₊₃、5/3 给记录点定位。比较不引实数，一律走整数幂判据 `qLtFrac`（q < p/q₀ ⟺ c^{q₀} < rad^p）。
+
+| 条目 | 内容 | 结果 |
+|---|---|---|
+| `inHighSegment` | 定义：高位段 (13/8, 5/3) | — |
+| `vertex_in_high_segment` | 13/8 < q₀ < 5/3 | 通过 |
+| `q0_below_5_3` | 6436343^3 < 15042^5 | 通过 |
+| `q0_above_34_21` | 15042^34 < 6436343^21 | 通过 |
+| `second_in_high_segment` | #2 贴高位段下沿：13/8 < q(#2) < 5/3 | 通过 |
+| `third_below_13_8` | #3 落到 13/8 之下 | 通过 |
+| `rad_fourth` | rad(1·2400·2401) = 210、ρ(2400) = 80 | 通过 |
+| `fourth_below_13_8` | 2401^8 < 210^13 | 通过 |
+| `fourth_below_3_2` | 2401^2 < 210^3 | 通过 |
+| `omega_counts` | ω(#1,#2,#3,#4) = 4, 6, 8, 4 | 通过 |
+
+ω 的算法：`primesOf` 走 `List.range (n+1)` 全枚举，对 10²⁹ 量级不可用，故另立 `stripP`（把因子 d 剥净）与 `omegaFuel`（试除剥净计数，燃料限步），在 `rad` 上计——素因子集与 abc 相同。
+
+记账口径：链上收敛子向 Φ 夹逼、全域 sup 相等、混合幂全域排除，一并挂在开放腿 R 名下（conjecture），本节不立为定理。

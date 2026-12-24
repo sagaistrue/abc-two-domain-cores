@@ -19,3 +19,14 @@ import AbcTax
 #print axioms AbcCore.r2_below
 #print axioms AbcCore.r3_below
 #print axioms AbcCore.second_third_below_q0
+
+-- 第十八节：黄金链位置分类（链侧读数，机检）
+#print axioms AbcCore.vertex_in_high_segment
+#print axioms AbcCore.q0_below_5_3
+#print axioms AbcCore.q0_above_34_21
+#print axioms AbcCore.second_in_high_segment
+#print axioms AbcCore.third_below_13_8
+#print axioms AbcCore.rad_fourth
+#print axioms AbcCore.fourth_below_13_8
+#print axioms AbcCore.fourth_below_3_2
+#print axioms AbcCore.omega_counts
