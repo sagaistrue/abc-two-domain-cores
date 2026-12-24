@@ -28,7 +28,7 @@ The conclusion is registered in three layers, not merged into one sentence. **Pr
 |---|---|
 | `lean/` | Lean 4 source: main ledger `AbcCore.lean`, tax-lemma layer `AbcTax.lean`, trust-base check `Verify.lean`, toolchain and reproduce notes |
 | `manuscript/` | V9 manuscript: English source `.md`, Chinese source `.md`, English and Chinese PDF |
-| `disclosure/` | Bilingual AI-use disclosure (written at V8, 6 pages; the AI-use methodology is unchanged in V9, which only revises the claim) |
+| `disclosure/` | Bilingual AI-use disclosure, 6 pages: `AI-use-disclosure_V9.pdf` / `.md` is current (version, title and ledger count 92 → 100 updated; every clause on scope, division of labour and responsibility carried over unchanged from V8); `AI-use-disclosure_V8.pdf` is kept for the record |
 
 ## Lean formal ledger
 
@@ -65,7 +65,7 @@ To verify only the main ledger without fetching Mathlib, replace `lakefile.toml`
 ## Deposits and links
 
 - Preprints.org submission: **Preprints-252104**, manuscript V8.
-- Hexagon submission **hexagon:2612.06241v1**, V8 under review, V9 revision in preparation of resubmission.
+- Hexagon submission **hexagon:2612.06241v1**: V8 reviewed (changes requested, no specific step named); V9 revision completed 2026-12-24, resubmission filed from this version.
 - Related Zenodo records:
   - Strong even partitions: [10.5281/zenodo.25152337](https://doi.org/10.5281/zenodo.25152337)
   - Dynamical mathematics baseline: [10.5281/zenodo.23112581](https://doi.org/10.5281/zenodo.23112581)
