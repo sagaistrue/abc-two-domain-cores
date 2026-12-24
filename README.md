@@ -28,7 +28,7 @@ The conclusion is registered in three layers, not merged into one sentence. **Pr
 |---|---|
 | `lean/` | Lean 4 source: main ledger `AbcCore.lean`, tax-lemma layer `AbcTax.lean`, trust-base check `Verify.lean`, toolchain and reproduce notes |
 | `manuscript/` | V10 manuscript: English source `.md`, Chinese source `.md`, English and Chinese PDF |
-| `disclosure/` | Bilingual AI-use disclosure, 6 pages: `AI-use-disclosure_V9.pdf` / `.md` is current (version, title and ledger count 92 → 100 updated at the V9 submission; the ledger reports 110 theorems after the V10 addition of `q0_above_13_8`; every clause on scope, division of labour and responsibility carried over unchanged from V8); `AI-use-disclosure_V8.pdf` is kept for the record |
+| `disclosure/` | Bilingual AI-use disclosure, 5 pages: `AI-use-disclosure_V10.pdf` / `.md` is current (version, title and ledger count brought to V10: 110 theorem / 37 def, `omega` counted on `rad`, the ten section-18 entries recorded; every clause on scope, division of labour and responsibility carried over unchanged from V9); `AI-use-disclosure_V9.*` and `AI-use-disclosure_V8.pdf` are kept for the record |
 
 ## Lean formal ledger
 
@@ -66,7 +66,7 @@ To verify only the main ledger without fetching Mathlib, replace `lakefile.toml`
 ## Deposits and links
 
 - Preprints.org submission: **Preprints-252104**, manuscript V8.
-- Hexagon submission **hexagon:2612.06241v1**: V8 reviewed (changes requested, no specific step named). The V9 revision was resubmitted under the same identifier on Dec 24 2026, 09:39 UTC; source-package SHA-256 `a53bbebdfd1ce63eced259e704ca577ec286211ac0c3cd1c749031647281a338`; the submitted PDF compiled successfully and the package is now awaiting moderator review.
+- Hexagon submission **hexagon:2612.06241v1**: V8 reviewed (changes requested, no specific step named). The V9 revision was resubmitted under the same identifier on Dec 24 2026, 09:39 UTC; source-package SHA-256 `a53bbebdfd1ce63eced259e704ca577ec286211ac0c3cd1c749031647281a338`; the submitted PDF compiled successfully and the package is now awaiting moderator review. The V10 source package (`hexagon_src/main.tex` and `AI-use-disclosure_V10.pdf`) is prepared and compiles clean under both `pdflatex` and `xelatex` with no missing glyphs; resubmission under the same identifier is held until the submission quota allows.
 - Related Zenodo records:
   - Strong even partitions: [10.5281/zenodo.25152337](https://doi.org/10.5281/zenodo.25152337)
   - Dynamical mathematics baseline: [10.5281/zenodo.23112581](https://doi.org/10.5281/zenodo.23112581)
