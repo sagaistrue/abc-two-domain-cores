@@ -1,8 +1,8 @@
-# AbcCore.lean — abc 篇（V9）可形式化层
+# AbcCore.lean — abc 篇（V10）可形式化层
 
 Lean 4.38.0-rc2（本地原生 Windows + Mathlib，仅税引理层用）。主账本 `AbcCore.lean` 仍只 `import Lean`、不依赖 Mathlib，`lake build AbcCore` 通过（0 error / 0 warning）。税引理层单列在 `AbcTax.lean`，`lake build AbcTax` 通过（0 error / 0 warning）。
 
-## 已机器核验（109 个 theorem、11 个 example、37 个 def、14 行 `#eval`）
+## 已机器核验（110 个 theorem、11 个 example、37 个 def、14 行 `#eval`）
 
 | 组 | 内容 | 结果 |
 |---|---|---|

@@ -13,7 +13,7 @@
 
 | 文件 | 依赖 | 规模 |
 |---|---|---|
-| `AbcCore.lean` | 仅 `import Lean`，**不需要 mathlib** | 109 theorem / 37 def / 11 example / 14 #eval，0 sorry，0 裸 axiom |
+| `AbcCore.lean` | 仅 `import Lean`，**不需要 mathlib** | 110 theorem / 37 def / 11 example / 14 #eval，0 sorry，0 裸 axiom |
 | `AbcTax.lean` | `Mathlib.Data.Nat.Prime.Basic`、`Mathlib.Data.Nat.Factorization.Basic`、`Mathlib.List.Nodup`、`Mathlib.Algebra.BigOperators.Group.Finset.Basic` + `AbcCore` | 25 theorem / 2 def，0 sorry，0 裸 axiom |
 
 ## 构建

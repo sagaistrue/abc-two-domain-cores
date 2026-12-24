@@ -1287,6 +1287,9 @@ theorem q0_below_5_3 : 6436343^3 < 15042^5 := by native_decide
 /-- q0 高于上一支下一节点 34/21：rad^34 < c^21。 -/
 theorem q0_above_34_21 : 15042^34 < 6436343^21 := by native_decide
 
+/-- q0 严格高于 13/8：rad^13 < c^8（与 q0_below_5_3 合起来即 q0 ∈ (13/8, 5/3) 的严格形式）。 -/
+theorem q0_above_13_8 : 15042^13 < 6436343^8 := by native_decide
+
 /-- #2 贴高位段下沿：13/8 < q(#2) < 5/3。 -/
 theorem second_in_high_segment :
     qLtFrac 121 48234375 48234496 5 3 = true ∧
@@ -1338,7 +1341,8 @@ open Lean Elab Command in
 run_cmd do
   let targets : List Name :=
     [`AbcCore.vertex_in_high_segment, `AbcCore.q0_below_5_3,
-     `AbcCore.q0_above_34_21, `AbcCore.second_in_high_segment,
+     `AbcCore.q0_above_34_21, `AbcCore.q0_above_13_8,
+     `AbcCore.second_in_high_segment,
      `AbcCore.third_below_13_8, `AbcCore.rad_fourth,
      `AbcCore.fourth_below_13_8, `AbcCore.fourth_below_3_2,
      `AbcCore.omega_counts]
